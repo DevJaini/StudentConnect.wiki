@@ -22,7 +22,7 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 **Core Features**  
 - **Student Dashboard:** Personalized dashboards for students to manage activities.  
 - **Apartment Listings:** Discover and share apartment listings with filters for school, budget, and preferences, and connect with peers for student housing opportunities.  
-- **Marketplace:** A virtual space for students to share or sell items like books and electronics, browse listings with advanced filters, and promote sustainable reuse within the community.
+- **Marketplace:** Virtual space for students to share or sell items like books and electronics, browse listings with advanced filters, and promote sustainable reuse within the community.
 
 ---
 
@@ -146,7 +146,7 @@ export default ApartmentListing;
    ```
 
 **7. Project Structure**
-A well-organized folder structure is key to a clean and maintainable project. Below is a suggested structure for **StudentConnect**:
+A well-organized folder structure is key to a clean and maintainable project. Below is a structure for **StudentConnect**:
 
 ```
 /studentconnect
@@ -165,9 +165,6 @@ A well-organized folder structure is key to a clean and maintainable project. Be
         /controllers
             apartmentController.js
             marketplaceController.js
-        /models
-            apartmentModel.js
-            marketplaceModel.js
         /routes
             apartmentRoutes.js
             marketplaceRoutes.js

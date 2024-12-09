@@ -518,6 +518,7 @@ A structure for **StudentConnect**:
             App.css
         /public
             index.html
+        .env
     /backend
         /controllers
             listing.controller.js

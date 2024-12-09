@@ -242,9 +242,9 @@ Set up user authentication using **JWT (JSON Web Token)** to securely manage use
 
 Here's an example of how you can set up **Testing** and **Deployment** for your **StudentConnect** project.
 
-### 10. Testing the Application
+10. Testing the Application
 
-#### Backend Testing with Jest and Supertest
+Backend Testing with Jest and Supertest
 
 First, install necessary dependencies for testing:
 ```bash
@@ -258,7 +258,7 @@ In your `package.json`, add the test script:
 }
 ```
 
-#### Example of Backend Testing for API Endpoints (using Jest and Supertest):
+Example of Backend Testing for API Endpoints (using Jest and Supertest):
 
 ```javascript
 // tests/listing.test.js
@@ -308,14 +308,14 @@ describe('POST /api/listings', () => {
 });
 ```
 
-#### Frontend Testing with React Testing Library
+Frontend Testing with React Testing Library
 
 Install the necessary testing libraries:
 ```bash
 npm install --save-dev @testing-library/react @testing-library/jest-dom
 ```
 
-#### Example of Frontend Testing for React Component:
+Example of Frontend Testing for React Component:
 
 ```javascript
 // src/components/Listing.test.js
@@ -346,9 +346,9 @@ describe('Listing Component', () => {
 });
 ```
 
-### 11. Deployment
+11. Deployment
 
-#### Frontend Deployment to Netlify or Vercel
+Frontend Deployment to Netlify or Vercel
 
 1. **Vercel**:
    - Push your code to GitHub (if you haven't already).
@@ -363,7 +363,7 @@ describe('Listing Component', () => {
    - Set the build command as `npm run build` and the publish directory as `build`.
    - Click "Deploy" to start the deployment process.
 
-#### Backend Deployment to Heroku or Render
+Backend Deployment to Heroku or Render
 
 1. **Heroku**:
    - Install the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli).
@@ -386,7 +386,7 @@ describe('Listing Component', () => {
 
 ---
 
-### Example of Deployment Script for Heroku:
+Example of Deployment Script for Heroku:
 If you want to automate deployment via `npm` or `yarn`, you can add a script in your `package.json`:
 
 ```json

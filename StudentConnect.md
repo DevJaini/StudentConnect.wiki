@@ -40,7 +40,8 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 
 ## Table of Contents
 1. [Project Overview](#project-overview)
-2. [Short Paper](#short-paper-Setting-Up-StudentConnect-from-Scratch)
+2. [Short Paper: Setting Up StudentConnect from Scratch](#short-paper-setting-up-studentconnect-from-scratch)
+3. [Project Architecture Overview](#project-architecture-overview)
 
 ---
 
@@ -397,3 +398,8 @@ This makes it easy to deploy to Heroku by simply running:
 ```bash
 npm run deploy
 ```
+
+---
+## Project Architecture Overview
+
+--

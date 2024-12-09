@@ -70,9 +70,9 @@ To begin setting up the project, ensure the following development tools are inst
 - **Git** - for version control.
 - **Text Editor/IDE** like **VS Code** for writing code.
 
-**5. Initialize the Project**
+**Initialize the Project**
 
-**Frontend Setup (React.js)**
+**5. Frontend Setup (React.js)**
 1. Open your terminal and create a new React app using **Create React App**.
    ```bash
    npx create-react-app studentconnect
@@ -82,8 +82,45 @@ To begin setting up the project, ensure the following development tools are inst
    ```bash
    npm install react-router-dom
    ```
+3. The frontend will consist of various components like the **Dashboard**, **Apartment Listings**, and **Marketplace**.
 
-**Backend Setup (Node.js and Express)**
+1. **Dashboard Component**: Display user-specific information and navigation.
+2. **Apartment Listing**: Show apartments, with filters to search by location and price.
+3. **Marketplace**: Display items that can be shared or sold, with features to upload photos, descriptions, and set prices.
+
+Example code for **Apartment Listing** component:
+```jsx
+// frontend/src/components/ApartmentListing.js
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+const ApartmentListing = () => {
+    const [apartments, setApartments] = useState([]);
+
+    useEffect(() => {
+        axios.get('/api/apartments').then(response => {
+            setApartments(response.data);
+        });
+    }, []);
+
+    return (
+        <div>
+            <h2>Apartment Listings</h2>
+            {apartments.map(apartment => (
+                <div key={apartment.id}>
+                    <h3>{apartment.location}</h3>
+                    <p>{apartment.description}</p>
+                    <p>${apartment.price}</p>
+                </div>
+            ))}
+        </div>
+    );
+};
+
+export default ApartmentListing;
+```
+
+**6. Backend Setup (Node.js and Express)**
 1. Create a new directory for your backend and initialize it.
    ```bash
    mkdir backend
@@ -108,7 +145,7 @@ To begin setting up the project, ensure the following development tools are inst
    });
    ```
 
-**Project Structure**
+**7. Project Structure**
 A well-organized folder structure is key to a clean and maintainable project. Below is a suggested structure for **StudentConnect**:
 
 ```
@@ -140,7 +177,7 @@ A well-organized folder structure is key to a clean and maintainable project. Be
             authMiddleware.js
 ```
 
-**Database Setup**
+**8. Database Setup**
 **Supabase** will be used for both database and authentication services. 
 
 1. Create an account on [Supabase](https://supabase.io/) and create a new project.
@@ -155,7 +192,7 @@ A well-organized folder structure is key to a clean and maintainable project. Be
    module.exports = supabase;
    ```
 
-**User Authentication**
+**9. User Authentication**
 Set up user authentication using **JWT (JSON Web Token)** to securely manage user sign-up, login, and profile management.
 
 1. **JWT Authentication**: Use JWT to authenticate users by issuing a token upon login or registration and verifying it on each request.
@@ -200,46 +237,6 @@ Set up user authentication using **JWT (JSON Web Token)** to securely manage use
        // Compare passwords
        
 
-
-**Frontend Development**
-The frontend will consist of various components like the **Dashboard**, **Apartment Listings**, and **Marketplace**.
-
-1. **Dashboard Component**: Display user-specific information and navigation.
-2. **Apartment Listing**: Show apartments, with filters to search by location and price.
-3. **Marketplace**: Display items that can be shared or sold, with features to upload photos, descriptions, and set prices.
-
-Example code for **Apartment Listing** component:
-```jsx
-// frontend/src/components/ApartmentListing.js
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-
-const ApartmentListing = () => {
-    const [apartments, setApartments] = useState([]);
-
-    useEffect(() => {
-        axios.get('/api/apartments').then(response => {
-            setApartments(response.data);
-        });
-    }, []);
-
-    return (
-        <div>
-            <h2>Apartment Listings</h2>
-            {apartments.map(apartment => (
-                <div key={apartment.id}>
-                    <h3>{apartment.location}</h3>
-                    <p>{apartment.description}</p>
-                    <p>${apartment.price}</p>
-                </div>
-            ))}
-        </div>
-    );
-};
-
-export default ApartmentListing;
-```
-
 **10. Testing the Application**
 Testing is crucial to ensure everything works as expected. Use **Jest** or **Mocha** for backend testing and **React Testing Library** for frontend testing.
 
@@ -250,9 +247,6 @@ Testing is crucial to ensure everything works as expected. Use **Jest** or **Moc
 Once the project is ready, deploy both frontend and backend:
 - **Frontend**: Deploy the React app to **Netlify** or **Vercel**.
 - **Backend**: Deploy the Express server to **Heroku** or **Render**.
-
-**12. Conclusion**
-Setting up a project from scratch involves careful planning, selecting the right technologies, and structuring the project for scalability and maintainability. **StudentConnect** provides a useful platform for students to connect, share resources, and foster community engagement, and following these steps will help you successfully set up and deploy the application.
 
 ```
 

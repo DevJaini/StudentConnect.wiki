@@ -3,6 +3,17 @@ Find shared spaces, explore student deals, and discover what's around you — al
 
 ---
 
+- **Project Name:** StudentConnect  
+- **Developer:** Jaini Shah  
+- **Institution:** Loyola Marymount University (LMU)  
+- **Program:** Master’s in Computer Science  
+- **Course:** Enterprise App and Implementation  
+- **Supervisor/Professor:** Ray Toal
+- **Date:** 9 December, 2024
+- **Version:** 1.0  
+
+---
+
 **What is StudentConnect?**  
 StudentConnect is your go-to platform designed specifically for students to navigate their academic and personal lives with ease. Whether you're searching for an apartment, looking to sell or share resources, or simply connecting with other students — StudentConnect brings everything to your fingertips.
 

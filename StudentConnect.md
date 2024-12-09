@@ -40,30 +40,12 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 
 ## Table of Contents
 1. [Project Overview](#project-overview)
-2. [Short Paper]
+2. [Short Paper](#short-paper)
 
 
-To write the detailed guide for **StudentConnect** in a GitHub Wiki, you will need to structure the pages using **Markdown** syntax. GitHub Wiki allows you to create and organize documentation for your project in a structured, readable format. Here’s how to break down and write your **Short Paper** for the project setup into the Wiki.
 
-### Steps to Create the Wiki Page in GitHub:
 
-1. **Navigate to the Wiki:**
-   - Go to your **GitHub repository** for **StudentConnect**.
-   - On the main repository page, click on the **Wiki** tab (next to Issues, Pull Requests, etc.).
-
-2. **Create a New Wiki Page:**
-   - Once in the Wiki section, click **Create the first page** or **New Page** if a page already exists.
-   - Name the page something like **"Setting Up StudentConnect from Scratch"**.
-
-3. **Write Your Content Using Markdown:**
-   GitHub Wiki uses **Markdown** language to format text. You can add headings, subheadings, bullet points, images, links, and code snippets easily. Here’s how you can translate your short paper into a well-organized Wiki page.
-
----
-
-### **Wiki Page Template: "Setting Up StudentConnect from Scratch"**
-
-```markdown
-# Short Paper: Setting Up StudentConnect from Scratch
+# **Short Paper: Setting Up StudentConnect from Scratch**
 
 ## 1. Introduction
 Setting up a project from scratch involves a series of organized steps to create a well-structured, maintainable, and scalable application. In this paper, we will explore how to build **StudentConnect**, a web application that connects students through apartment listings and a marketplace for sharing items. This guide will provide detailed steps on setting up the project, from environment setup to deployment.

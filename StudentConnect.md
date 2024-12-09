@@ -39,9 +39,9 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 ---
 
 ## Table of Contents
-1. [Project Overview](#project-overview)
-2. [Short Paper: Setting Up StudentConnect from Scratch](#short-paper-setting-up-studentconnect-from-scratch)
-3. [Project Architecture Overview](#project-architecture-overview)
+### 1. [Project Overview](#project-overview)
+### 2. [Short Paper: Setting Up StudentConnect from Scratch](#short-paper-setting-up-studentconnect-from-scratch)
+### 3. [Project Architecture Overview](#project-architecture-overview)
 
 ---
 
@@ -491,3 +491,55 @@ npm run deploy
 
 ## Project Architecture Overview
 
+A structure for **StudentConnect**:
+
+```
+/studentconnect
+    /frontend
+        /src
+            /api
+                apiService.js
+            /components
+                /SignUp
+                /SignIn
+                /ForgotPassword
+                /ResetPassword
+                /Profile
+                /Home
+                /ApartmentListing
+                /Marketplace
+                /Chat
+            /context
+                userContext.js
+                chatContext.js
+            /supabase
+                supabaseClient.js
+            App.js
+            App.css
+        /public
+            index.html
+    /backend
+        /controllers
+            listing.controller.js
+            marketplace.controller.js
+            user.controller.js
+        /database
+            supabase.config.js
+        /middleware
+            jwt.middleware.js
+            validate.middleware.js
+        /routes
+            listing.route.js
+            marketplace.route.js
+            user.route.js
+        /services
+            multer.service.js
+            otp.service.js
+            transporter.service.js
+        /validations
+            listing.validation.js
+            marketplace.validation.js
+            user.validation.js
+        server.js
+        .env
+```

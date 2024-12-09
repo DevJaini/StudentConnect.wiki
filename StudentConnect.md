@@ -38,14 +38,14 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 
 ---
 
-##2. Table of Contents
+## 2. Table of Contents
 ### 1. [Project Overview](#project-overview)
 ### 2. [Short Paper: Setting Up StudentConnect from Scratch](#short-paper-setting-up-studentconnect-from-scratch)
 ### 3. [Project Architecture Overview](#project-architecture-overview)
 
 ---
 
-## **Short Paper: Setting Up StudentConnect from Scratch**
+## 3. Short Paper: Setting Up StudentConnect from Scratch
 
 ### **1. Introduction**
 Setting up a project from scratch involves a series of organized steps to create a well-structured, maintainable, and scalable application. In this paper, we will explore how to build **StudentConnect**, a web application that connects students through apartment listings and a marketplace for sharing items. This guide will provide detailed steps on setting up the project, from environment setup to deployment.
@@ -489,7 +489,7 @@ npm run deploy
 
 ---
 
-## Project Architecture Overview
+## 4. Project Architecture Overview
 
 A structure for **StudentConnect**:
 

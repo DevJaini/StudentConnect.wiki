@@ -1,9 +1,9 @@
 # **StudentConnect - Title Page**  
-### Find shared spaces, explore student deals, and discover what's around you, all in one place.
+Find shared spaces, explore student deals, and discover what's around you, all in one place.
 
 ---
 
-**Project Information**  
+### **Project Information**  
 - **Project Name:** StudentConnect  
 - **Developer:** Jaini Shah  
 - **Institution:** Loyola Marymount University (LMU)  
@@ -15,12 +15,12 @@
 
 ---
 
-**Introduction**  
+### **Introduction**  
 **StudentConnect** is an innovative web application designed to enhance communication, collaboration, and opportunities among students and faculty in academic environments. It bridges gaps between students and resources, offering a streamlined platform for academic and professional growth.  
 
 ---
 
-**Core Features**  
+### **Core Features**  
 - **Student Dashboard:** Personalized dashboards for students to manage activities.  
 - **Resource Sharing:** Tools to share study materials, notes, and opportunities.  
 - **Event Management:** Seamless creation and participation in campus events.  
@@ -28,13 +28,13 @@
 
 ---
 
-**Mission and Vision**  
+### **Mission and Vision**  
 - **Mission:** To empower students through technology by providing tools that foster better connections, opportunities, and collaboration.  
 - **Vision:** A future where every student has access to an ecosystem of support to thrive academically and professionally.  
 
 ---
 
-**Contact Information**  
+### **Contact Information**  
 - **GitHub Repository:** [Link to the repository]  
 - **Email:** [Your email or project email]  
 - **LinkedIn:** [Optional, if you want to link your profile]  

@@ -47,16 +47,16 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 
 ## **Short Paper: Setting Up StudentConnect from Scratch**
 
-**1. Introduction**
+### **1. Introduction**
 Setting up a project from scratch involves a series of organized steps to create a well-structured, maintainable, and scalable application. In this paper, we will explore how to build **StudentConnect**, a web application that connects students through apartment listings and a marketplace for sharing items. This guide will provide detailed steps on setting up the project, from environment setup to deployment.
 
-**2. Define the Project Scope and Requirements**
+### **2. Define the Project Scope and Requirements**
 Before diving into code, it is essential to clearly define the scope and goals of the project. **StudentConnect** aims to:
 - Provide a **Student Dashboard** for easy access to features.
 - Allow students to **post and browse apartment listings**.
 - Facilitate a **Marketplace** for students to share or sell items.
 
-**3. Choose the Technology Stack**
+### **3. Choose the Technology Stack**
 Selecting the right technology stack is crucial for the success of the project. For **StudentConnect**, the following tools and technologies will be used:
 - **Frontend**: React.js for creating an interactive and dynamic user interface.
 - **Backend**: Node.js with Express.js for building a scalable backend.
@@ -67,7 +67,7 @@ Selecting the right technology stack is crucial for the success of the project. 
 - **Deployment**: Netlify for frontend deployment, Heroku for backend deployment.
 - **Version Control**: Git and GitHub to track changes and collaborate on the project.
 
-**4. Set Up the Development Environment**
+### **4. Set Up the Development Environment**
 To begin setting up the project, ensure the following development tools are installed:
 - **Node.js** (includes npm) - for running the server and managing dependencies.
 - **Git** - for version control.
@@ -75,7 +75,7 @@ To begin setting up the project, ensure the following development tools are inst
 
 **Initialize the Project**
 
-**5. Frontend Setup (React.js)**
+### **5. Frontend Setup (React.js)**
 1. Open your terminal and create a new React app using **Create React App**.
    ```bash
    npx create-react-app studentconnect
@@ -123,7 +123,7 @@ const ApartmentListing = () => {
 export default ApartmentListing;
 ```
 
-**6. Backend Setup (Node.js and Express)**
+### **6. Backend Setup (Node.js and Express)**
 1. Create a new directory for your backend and initialize it.
    ```bash
    mkdir backend
@@ -148,7 +148,7 @@ export default ApartmentListing;
    });
    ```
 
-**7. Project Structure**
+### **7. Project Structure**
 A well-organized folder structure is key to a clean and maintainable project. Below is a structure for **StudentConnect**:
 
 ```
@@ -177,7 +177,7 @@ A well-organized folder structure is key to a clean and maintainable project. Be
             authMiddleware.js
 ```
 
-**8. Database Setup**
+### **8. Database Setup**
 **Supabase** will be used for both database and authentication services. 
 
 1. Create an account on [Supabase](https://supabase.io/) and create a new project.
@@ -195,7 +195,7 @@ A well-organized folder structure is key to a clean and maintainable project. Be
    module.exports = supabase;
    ```
 
-**9. User Authentication**
+### **9. User Authentication**
 Set up user authentication using **JWT (JSON Web Token)** to securely manage user sign-up, login, and profile management.
 
 1. **JWT Authentication**: Use JWT to authenticate users by issuing a token upon login or registration and verifying it on each request.
@@ -242,7 +242,7 @@ Set up user authentication using **JWT (JSON Web Token)** to securely manage use
 
 Here's an example of how you can set up **Testing** and **Deployment** for your **StudentConnect** project.
 
-**10. Input Validation Using Joi**
+### **10. Input Validation Using Joi**
 
 **Joi** is used in the backend to validate incoming requests, ensuring the data structure and types are correct. Below is an example of validating a **new listing** request.
 
@@ -291,13 +291,44 @@ module.exports = router;
 
 ---
 
-### **How JOI Validation Works**
+**How JOI Validation Works**
 1. **Define the Schema**: Use Joi to define a schema that matches the structure of the data you expect. For instance, the `title` field is required and must be a string with a length between 3 and 100 characters.
 2. **Validate Incoming Data**: Pass the request body through the schema using `schema.validate(req.body)`.
 3. **Handle Errors**: If validation fails, the `error` object contains details about what went wrong, which can be returned as a response.
 
+### **11. Axios Integration in React**
 
-**11. Testing the Application**
+Axios is a promise-based HTTP client that simplifies communication between the frontend and backend. It helps send requests (e.g., GET, POST, PUT, DELETE) to the backend and process the responses efficiently.
+
+1. Set Up Axios Instance for Reusable Requests
+
+```javascript
+import axios from 'axios';
+
+// Create an Axios instance
+const api = axios.create({
+  baseURL: 'https://your-backend-url.com/api',
+  timeout: 5000, // 5 seconds timeout
+});
+
+// Add an interceptor to include JWT in headers
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('token'); // Assuming token is stored in localStorage
+    if (token) {
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+export default api;
+```
+
+### **12. Testing the Application**
 
 Backend Testing with Jest and Supertest
 
@@ -401,7 +432,7 @@ describe('Listing Component', () => {
 });
 ```
 
-**12. Deployment**
+### **13. Deployment**
 
 Frontend Deployment to Netlify or Vercel
 

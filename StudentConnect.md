@@ -35,3 +35,36 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 - **GitHub Repository:** github.com/DevJaini/StudentConnect
 - **Email:** jainishah1641@gmail.com
 - **LinkedIn:** linkedin.com/in/shah-jaini/
+
+
+
+### **Project Overview**  
+
+## Table of Contents
+1. [Introduction](#introduction)  
+2. [Project Overview](#project-overview)  
+3. [Mission & Vision](#mission-vision)  
+4. [Core Features](#core-features)  
+5. [Technologies Used](#technologies-used)  
+6. [User Stories](#user-stories)  
+7. [System Architecture](#system-architecture)  
+8. [Database Design](#database-design)  
+9. [UI/UX Design](#ui-ux-design)  
+10. [Student Dashboard](#student-dashboard)  
+11. [Apartment Listings](#apartment-listings)  
+12. [Marketplace](#marketplace)  
+13. [Search and Filters](#search-filters)  
+14. [Student Profile Management](#student-profile-management)  
+15. [Admin Dashboard](#admin-dashboard)  
+16. [Security Features](#security-features)  
+17. [Privacy Policy](#privacy-policy)  
+18. [Deployment and Hosting](#deployment-hosting)  
+19. [Testing](#testing)  
+20. [User Feedback](#user-feedback)  
+21. [Challenges Faced](#challenges-faced)  
+22. [Future Improvements](#future-improvements)  
+23. [Contributors](#contributors)  
+24. [Demo Video](#demo-video)  
+25. [Conclusion](#conclusion)  
+
+

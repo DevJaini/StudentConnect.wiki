@@ -1,4 +1,4 @@
-# **StudentConnect - Title Page**  
+# **StudentConnect**  
 Find shared spaces, explore student deals, and discover what's around you, all in one place.
 
 ---

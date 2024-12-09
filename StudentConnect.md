@@ -15,8 +15,7 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 
 ---
 
-**Introduction**  
-**StudentConnect** is an innovative web application designed to enhance communication, collaboration, and opportunities among students and faculty in academic environments. It bridges gaps between students and resources, offering a streamlined platform for academic and professional growth.  
+**StudentConnect** is an innovative web application designed to simplify student life by connecting them through apartment listings and a marketplace for sharing items. The platform fosters collaboration, sustainability, and community engagement, offering students a streamlined way to find housing, share resources, and thrive academically and personally.  
 
 ---
 

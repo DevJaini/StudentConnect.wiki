@@ -4,7 +4,7 @@
 4. **Feature Documentation**  
 5. **Use Cases & User Stories**  
 6. **Technical Stack & Tools**  
-7. **Database Designsss** 
+7. **Database Design** 
 8. **API Documentation**  
 9. **Authentication Workflow**  
 10. **Backend Validation**  

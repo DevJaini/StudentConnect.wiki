@@ -1,5 +1,5 @@
 **Welcome to StudentConnect**  
-**Find shared spaces, explore student deals, and discover what's around you — all in one place.**
+Find shared spaces, explore student deals, and discover what's around you — all in one place.
 
 ---
 

@@ -182,8 +182,11 @@ A well-organized folder structure is key to a clean and maintainable project. Be
 
 1. Create an account on [Supabase](https://supabase.io/) and create a new project.
 2. Create necessary tables for **apartment listings** and **marketplace** in the Supabase dashboard.
-
-3. Set up the database connection in the backend:
+3. Install Dependencies:
+   ```javascript
+   npm install --save-dev jest supertest pg
+   ```
+4. Set up the database connection in the backend:
    ```javascript
    // backend/database.js
    const { createClient } = require('@supabase/supabase-js');
@@ -261,18 +264,20 @@ In your `package.json`, add the test script:
 // tests/listing.test.js
 const request = require('supertest');
 const app = require('../app'); // Your Express app
-const { MongoClient } = require('mongodb');
+const { createClient } = require('@supabase/supabase-js');
 
-// Set up a connection to the database before tests
-let db;
+// Set up the Supabase client
+const supabase = createClient('your-supabase-url', 'your-supabase-anon-key');
+
+// Clear Supabase database before tests (optional)
 beforeAll(async () => {
-  const client = await MongoClient.connect('mongodb://localhost:27017');
-  db = client.db('studentconnect_test');
+  // Clear listings table if needed
+  await supabase.from('listings').delete();
 });
 
-// Clean up database after tests
+// Clean up Supabase database after tests (optional)
 afterAll(async () => {
-  await db.dropDatabase();
+  await supabase.from('listings').delete();
 });
 
 // Test for creating a listing (POST request)
@@ -285,9 +290,20 @@ describe('POST /api/listings', () => {
       description: 'A great place to live!',
     };
 
+    // Make the POST request to create a listing
     const response = await request(app).post('/api/listings').send(newListing);
+
     expect(response.status).toBe(201);
     expect(response.body.message).toBe('Listing created successfully');
+
+    // Verify that the listing was added to the database
+    const { data, error } = await supabase
+      .from('listings')
+      .select()
+      .eq('title', 'Apartment for Rent');
+
+    expect(error).toBeNull();
+    expect(data.length).toBeGreaterThan(0); // Ensure the listing exists in the database
   });
 });
 ```

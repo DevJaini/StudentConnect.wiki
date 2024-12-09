@@ -1,4 +1,4 @@
-## **Project Overview**  
+# **Project Overview**  
 
 Find shared spaces, explore student deals, and discover what's around you, all in one place.
 
@@ -38,43 +38,41 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 
 ---
 
-## Table of Contents
+# Table of Contents
 1. [Project Overview](#project-overview)
 2. [Short Paper](#short-paper)
 
-
-
+---
 
 # **Short Paper: Setting Up StudentConnect from Scratch**
 
-## 1. Introduction
+**1. Introduction**
 Setting up a project from scratch involves a series of organized steps to create a well-structured, maintainable, and scalable application. In this paper, we will explore how to build **StudentConnect**, a web application that connects students through apartment listings and a marketplace for sharing items. This guide will provide detailed steps on setting up the project, from environment setup to deployment.
 
-## 2. Define the Project Scope and Requirements
+**2. Define the Project Scope and Requirements**
 Before diving into code, it is essential to clearly define the scope and goals of the project. **StudentConnect** aims to:
 - Provide a **Student Dashboard** for easy access to features.
 - Allow students to **post and browse apartment listings**.
 - Facilitate a **Marketplace** for students to share or sell items.
-- Foster community engagement and sustainability through resource sharing.
 
-## 3. Choose the Technology Stack
+**3. Choose the Technology Stack**
 Selecting the right technology stack is crucial for the success of the project. For **StudentConnect**, the following tools and technologies will be used:
 - **Frontend**: React.js for creating an interactive and dynamic user interface.
 - **Backend**: Node.js with Express.js for building a scalable backend.
 - **Database**: Supabase (PostgreSQL) for storing user data, listings, and marketplace information.
-- **Authentication**: Supabase Authentication for secure user management.
+- **Authentication**: JWT (JSON Web Token) for secure user authentication and management.
 - **Deployment**: Netlify for frontend deployment, Heroku for backend deployment.
 - **Version Control**: Git and GitHub to track changes and collaborate on the project.
 
-## 4. Set Up the Development Environment
+**4. Set Up the Development Environment**
 To begin setting up the project, ensure the following development tools are installed:
 - **Node.js** (includes npm) - for running the server and managing dependencies.
 - **Git** - for version control.
 - **Text Editor/IDE** like **VS Code** for writing code.
 
-## 5. Initialize the Project
+**5. Initialize the Project**
 
-### Frontend Setup (React.js)
+**Frontend Setup (React.js)**
 1. Open your terminal and create a new React app using **Create React App**.
    ```bash
    npx create-react-app studentconnect
@@ -85,7 +83,7 @@ To begin setting up the project, ensure the following development tools are inst
    npm install react-router-dom
    ```
 
-### Backend Setup (Node.js and Express)
+**Backend Setup (Node.js and Express)**
 1. Create a new directory for your backend and initialize it.
    ```bash
    mkdir backend
@@ -110,7 +108,7 @@ To begin setting up the project, ensure the following development tools are inst
    });
    ```
 
-## 6. Project Structure
+**Project Structure**
 A well-organized folder structure is key to a clean and maintainable project. Below is a suggested structure for **StudentConnect**:
 
 ```
@@ -142,7 +140,7 @@ A well-organized folder structure is key to a clean and maintainable project. Be
             authMiddleware.js
 ```
 
-## 7. Database Setup
+**Database Setup**
 **Supabase** will be used for both database and authentication services. 
 
 1. Create an account on [Supabase](https://supabase.io/) and create a new project.
@@ -157,27 +155,53 @@ A well-organized folder structure is key to a clean and maintainable project. Be
    module.exports = supabase;
    ```
 
-## 8. User Authentication
-Set up user authentication using **Supabase Authentication** to allow users to sign up, log in, and manage their profiles.
+**User Authentication**
+Set up user authentication using **JWT (JSON Web Token)** to securely manage user sign-up, login, and profile management.
 
-1. Use **Supabase Auth** to enable user login and registration:
+1. **JWT Authentication**: Use JWT to authenticate users by issuing a token upon login or registration and verifying it on each request.
+   
+   Example of **User Registration** and **Login** using JWT:
+
    ```javascript
    // backend/authController.js
-   const supabase = require('./database');
+   const jwt = require('jsonwebtoken');
+   const bcrypt = require('bcrypt');
+   const User = require('../models/userModel'); // Assuming user model is defined
 
+   // Secret key for JWT (should be stored in environment variables)
+   const JWT_SECRET = 'your_secret_key';
+
+   // Register User
    const registerUser = async (req, res) => {
        const { email, password } = req.body;
-       const { user, error } = await supabase.auth.signUp({
-           email,
-           password,
-       });
 
-       if (error) return res.status(400).json(error);
-       res.status(200).json(user);
+       // Check if user exists
+       const existingUser = await User.findOne({ email });
+       if (existingUser) return res.status(400).json({ error: 'User already exists' });
+
+       // Hash the password
+       const hashedPassword = await bcrypt.hash(password, 10);
+
+       // Save new user to database
+       const newUser = new User({ email, password: hashedPassword });
+       await newUser.save();
+
+       res.status(201).json({ message: 'User registered successfully' });
    };
-   ```
 
-## 9. Frontend Development
+   // Login User
+   const loginUser = async (req, res) => {
+       const { email, password } = req.body;
+
+       // Check if user exists
+       const user = await User.findOne({ email });
+       if (!user) return res.status(400).json({ error: 'User not found' });
+
+       // Compare passwords
+       
+
+
+**Frontend Development**
 The frontend will consist of various components like the **Dashboard**, **Apartment Listings**, and **Marketplace**.
 
 1. **Dashboard Component**: Display user-specific information and navigation.
@@ -216,27 +240,20 @@ const ApartmentListing = () => {
 export default ApartmentListing;
 ```
 
-## 10. Testing the Application
+**10. Testing the Application**
 Testing is crucial to ensure everything works as expected. Use **Jest** or **Mocha** for backend testing and **React Testing Library** for frontend testing.
 
 - **Backend Testing**: Write tests for API endpoints (e.g., POST requests for creating listings).
 - **Frontend Testing**: Write tests for React components and user interactions.
 
-## 11. Deployment
+**11. Deployment**
 Once the project is ready, deploy both frontend and backend:
 - **Frontend**: Deploy the React app to **Netlify** or **Vercel**.
 - **Backend**: Deploy the Express server to **Heroku** or **Render**.
 
-## 12. Conclusion
+**12. Conclusion**
 Setting up a project from scratch involves careful planning, selecting the right technologies, and structuring the project for scalability and maintainability. **StudentConnect** provides a useful platform for students to connect, share resources, and foster community engagement, and following these steps will help you successfully set up and deploy the application.
 
 ```
-
-### **Final Steps**:
-- Save the page in the Wiki.
-- Organize your Wiki pages by adding links to other sections (e.g., **Database Setup**, **Authentication**, etc.) within the **Table of Contents**.
-- Use **Markdown** syntax for bold, italics, headings, and code blocks to keep everything clean and readable.
-
-Once this is done, you'll have a structured and easy-to-navigate Wiki page for your project!
 
 

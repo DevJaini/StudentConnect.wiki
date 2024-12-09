@@ -22,7 +22,7 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 ### **Core Features**  
 - **Student Dashboard:** Personalized dashboards for students to manage activities.  
 - **Apartment Listings:** Discover and share apartment listings with filters for school, budget, and preferences, and connect with peers for student housing opportunities.  
-- ** Marketplace:** A virtual space for students to share or sell items like books and electronics, browse listings with advanced filters, and promote sustainable reuse within the community.
+- **Marketplace:** A virtual space for students to share or sell items like books and electronics, browse listings with advanced filters, and promote sustainable reuse within the community.
 
 ---
 

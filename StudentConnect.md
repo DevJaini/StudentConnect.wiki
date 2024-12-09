@@ -62,6 +62,8 @@ Selecting the right technology stack is crucial for the success of the project. 
 - **Backend**: Node.js with Express.js for building a scalable backend.
 - **Database**: Supabase (PostgreSQL) for storing user data, listings, and marketplace information.
 - **Authentication**: JWT (JSON Web Token) for secure user authentication and management.
+- **Joi Validation**: Ensures data integrity by validating formats, required fields, and constraints for secure backend processing.
+- **Axios**: To handle HTTP requests between the frontend and backend.
 - **Deployment**: Netlify for frontend deployment, Heroku for backend deployment.
 - **Version Control**: Git and GitHub to track changes and collaborate on the project.
 
@@ -240,7 +242,62 @@ Set up user authentication using **JWT (JSON Web Token)** to securely manage use
 
 Here's an example of how you can set up **Testing** and **Deployment** for your **StudentConnect** project.
 
-10. Testing the Application
+**10. Input Validation Using Joi**
+
+**Joi** is used in the backend to validate incoming requests, ensuring the data structure and types are correct. Below is an example of validating a **new listing** request.
+
+**Code Example: JOI Validation for Apartment Listings**
+
+```javascript
+const express = require('express');
+const Joi = require('joi');
+const router = express.Router();
+
+// Joi Schema for Validation
+const listingSchema = Joi.object({
+  title: Joi.string().min(3).max(100).required(),
+  location: Joi.string().min(3).max(100).required(),
+  price: Joi.number().min(0).required(),
+  description: Joi.string().min(10).max(500).required(),
+});
+
+// Endpoint for Creating a New Listing
+router.post('/api/listings', async (req, res) => {
+  // Validate the request body
+  const { error } = listingSchema.validate(req.body);
+
+  if (error) {
+    return res.status(400).json({ message: error.details[0].message });
+  }
+
+  try {
+    // Assuming we have a Supabase function to handle the insertion
+    const { data, error: dbError } = await supabase
+      .from('listings')
+      .insert(req.body);
+
+    if (dbError) {
+      return res.status(500).json({ message: 'Database Error', error: dbError });
+    }
+
+    res.status(201).json({ message: 'Listing created successfully', data });
+  } catch (err) {
+    res.status(500).json({ message: 'Server Error', error: err.message });
+  }
+});
+
+module.exports = router;
+```
+
+---
+
+### **How JOI Validation Works**
+1. **Define the Schema**: Use Joi to define a schema that matches the structure of the data you expect. For instance, the `title` field is required and must be a string with a length between 3 and 100 characters.
+2. **Validate Incoming Data**: Pass the request body through the schema using `schema.validate(req.body)`.
+3. **Handle Errors**: If validation fails, the `error` object contains details about what went wrong, which can be returned as a response.
+
+
+**11. Testing the Application**
 
 Backend Testing with Jest and Supertest
 
@@ -344,7 +401,7 @@ describe('Listing Component', () => {
 });
 ```
 
-11. Deployment
+**12. Deployment**
 
 Frontend Deployment to Netlify or Vercel
 

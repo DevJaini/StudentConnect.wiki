@@ -1,4 +1,4 @@
-### **Project Overview**  
+## **Project Overview**  
 
 Find shared spaces, explore student deals, and discover what's around you, all in one place.
 
@@ -36,9 +36,7 @@ Find shared spaces, explore student deals, and discover what's around you, all i
 - **Email:** jainishah1641@gmail.com
 - **LinkedIn:** linkedin.com/in/shah-jaini/
 
-
-
-### **Project Overview**  
+---
 
 ## Table of Contents
 1. [Introduction](#introduction)  
